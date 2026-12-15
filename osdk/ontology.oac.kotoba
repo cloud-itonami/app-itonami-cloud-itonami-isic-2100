@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2100
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.pharmamanufacturingisic2100.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2100")
+  (:iri-base "https://itonami.cloud/ns/pharma-manufacturing-isic-2100#")
+
+  (class :pharma-manufacturing-isic-2100/ManufacturingBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:pharma-manufacturing-isic-2100/DomainGovernedArtifact])
+    (:primary-key :pharma-manufacturing-isic-2100/entityId)
+    (:required [:pharma-manufacturing-isic-2100/entityId :pharma-manufacturing-isic-2100/batchCode :pharma-manufacturing-isic-2100/productSku :pharma-manufacturing-isic-2100/dosageForm :pharma-manufacturing-isic-2100/plannedQuantity :pharma-manufacturing-isic-2100/actualYield :pharma-manufacturing-isic-2100/productionStart])
+    (:invariant "isReleased == true implies all releaseChecklists.isApproved == true AND all deviationReports.isResolved == true")
+    (:meaning "Enforces that a ManufacturingBatch cannot be marked released unless all linked ReleaseChecklists are approved and all linked DeviationReport"))
+
+  (class :pharma-manufacturing-isic-2100/GmpComplianceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:pharma-manufacturing-isic-2100/DomainGovernedArtifact])
+    (:primary-key :pharma-manufacturing-isic-2100/entityId)
+    (:required [:pharma-manufacturing-isic-2100/entityId :pharma-manufacturing-isic-2100/checkId :pharma-manufacturing-isic-2100/jurisdiction :pharma-manufacturing-isic-2100/pharmacopoeiaEdition :pharma-manufacturing-isic-2100/specBasis :pharma-manufacturing-isic-2100/checkTimestamp :pharma-manufacturing-isic-2100/isCompliant])
+    (:invariant "advisorSession.isActive implies exists governorPolicy where governorPolicy.isActive == true AND governorPolicyGatesAdvisorSession links them")
+    (:meaning "Ensures no PharmaAdvisorSession action proceeds without an active ManufacturingGovernorPolicy gating it."))
+
+  (class :pharma-manufacturing-isic-2100/DeviationReport
+    (:extends [:kotoba/Resource])
+    (:implements [:pharma-manufacturing-isic-2100/DomainGovernedArtifact])
+    (:primary-key :pharma-manufacturing-isic-2100/entityId)
+    (:required [:pharma-manufacturing-isic-2100/entityId :pharma-manufacturing-isic-2100/deviationId :pharma-manufacturing-isic-2100/severity :pharma-manufacturing-isic-2100/description :pharma-manufacturing-isic-2100/detectedAt :pharma-manufacturing-isic-2100/rootCause :pharma-manufacturing-isic-2100/isResolved])
+    (:invariant "specBasis != null AND specBasis != '' for all GmpComplianceRecord instances")
+    (:meaning "Guarantees that every GmpComplianceRecord has a non-empty specBasis citation — never invented, always sourced from a recognized pharmacopoei"))
+
+  (class :pharma-manufacturing-isic-2100/ReleaseChecklist
+    (:extends [:kotoba/Resource])
+    (:implements [:pharma-manufacturing-isic-2100/DomainGovernedArtifact])
+    (:primary-key :pharma-manufacturing-isic-2100/entityId)
+    (:required [:pharma-manufacturing-isic-2100/entityId :pharma-manufacturing-isic-2100/checklistId :pharma-manufacturing-isic-2100/totalItems :pharma-manufacturing-isic-2100/passedItems :pharma-manufacturing-isic-2100/reviewerName :pharma-manufacturing-isic-2100/reviewTimestamp :pharma-manufacturing-isic-2100/isApproved])
+    (:invariant "exists deviationReport where severity == 'critical' AND isResolved == false implies batch.isReleased == false")
+    (:meaning "Requires that critical deviations trigger mandatory governor review before any batch release can proceed."))
+
+  (class :pharma-manufacturing-isic-2100/PharmaAdvisorSession
+    (:extends [:kotoba/Resource])
+    (:implements [:pharma-manufacturing-isic-2100/DomainGovernedArtifact])
+    (:primary-key :pharma-manufacturing-isic-2100/entityId)
+    (:required [:pharma-manufacturing-isic-2100/entityId :pharma-manufacturing-isic-2100/sessionId :pharma-manufacturing-isic-2100/modelVersion :pharma-manufacturing-isic-2100/startedAt :pharma-manufacturing-isic-2100/endedAt :pharma-manufacturing-isic-2100/draftCount :pharma-manufacturing-isic-2100/governorApprovalRate])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An LLM advisor session that drafts batch-record assembly, citation checks, and deviation summaries under governor oversight."))
+
+  (class :pharma-manufacturing-isic-2100/ManufacturingGovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:pharma-manufacturing-isic-2100/DomainGovernedArtifact])
+    (:primary-key :pharma-manufacturing-isic-2100/entityId)
+    (:required [:pharma-manufacturing-isic-2100/entityId :pharma-manufacturing-isic-2100/policyId :pharma-manufacturing-isic-2100/policyName :pharma-manufacturing-isic-2100/enforcementLevel :pharma-manufacturing-isic-2100/isActive :pharma-manufacturing-isic-2100/lastModified :pharma-manufacturing-isic-2100/version])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The independent governance policy that gates every action proposed by the pharma advisor, enforcing strictest safety posture."))
+
+  (relation :pharma-manufacturing-isic-2100/batchHasComplianceRecord
+    (:from :pharma-manufacturing-isic-2100/ManufacturingBatch)
+    (:to :pharma-manufacturing-isic-2100/GmpComplianceRecord)
+    (:foreign-key :pharma-manufacturing-isic-2100/entityId))
+
+  (relation :pharma-manufacturing-isic-2100/batchHasDeviationReport
+    (:from :pharma-manufacturing-isic-2100/ManufacturingBatch)
+    (:to :pharma-manufacturing-isic-2100/DeviationReport)
+    (:foreign-key :pharma-manufacturing-isic-2100/entityId))
+
+  (relation :pharma-manufacturing-isic-2100/batchHasReleaseChecklist
+    (:from :pharma-manufacturing-isic-2100/ManufacturingBatch)
+    (:to :pharma-manufacturing-isic-2100/ReleaseChecklist)
+    (:foreign-key :pharma-manufacturing-isic-2100/entityId))
+
+  (relation :pharma-manufacturing-isic-2100/advisorSessionProducedDraftFor
+    (:from :pharma-manufacturing-isic-2100/PharmaAdvisorSession)
+    (:to :pharma-manufacturing-isic-2100/ManufacturingBatch)
+    (:foreign-key :pharma-manufacturing-isic-2100/entityId))
+
+  (relation :pharma-manufacturing-isic-2100/governorPolicyGatesAdvisorSession
+    (:from :pharma-manufacturing-isic-2100/ManufacturingGovernorPolicy)
+    (:to :pharma-manufacturing-isic-2100/PharmaAdvisorSession)
+    (:foreign-key :pharma-manufacturing-isic-2100/entityId))
+
+  (action :pharma-manufacturing-isic-2100/initiate-batch-production
+    (:target :pharma-manufacturing-isic-2100/ManufacturingBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new manufacturing batch record and sets production start timestamp."))
+
+  (action :pharma-manufacturing-isic-2100/submit-gmp-compliance-check
+    (:target :pharma-manufacturing-isic-2100/GmpComplianceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a GMP compliance verification against a jurisdictional pharmacopoeia specification."))
+
+  (action :pharma-manufacturing-isic-2100/file-deviation-report
+    (:target :pharma-manufacturing-isic-2100/DeviationReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Documents a GMP or process deviation requiring investigation and CAPA."))
+
+  (action :pharma-manufacturing-isic-2100/approve-batch-release
+    (:target :pharma-manufacturing-isic-2100/ReleaseChecklist)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Completes the release checklist and marks the batch as approved for market distribution."))
+
+  (action :pharma-manufacturing-isic-2100/activate-governor-policy
+    (:target :pharma-manufacturing-isic-2100/ManufacturingGovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables a governance policy to gate advisor session actions."))
+
+)

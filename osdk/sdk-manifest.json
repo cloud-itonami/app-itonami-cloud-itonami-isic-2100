@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-210-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic2100",
+  "ontologySha256": "cc3bdbd000ce1e1e0abd59eea1876c950d62df630f6c104017ada25db4f1ef76",
+  "ontologyMetadataSha256": "6d0f89317b95676b1b84bcb83d3de8e5472cde89f4cef757c37d8f49010bdbec",
+  "sdkTreeSha256": "6b3f13d3f41f0c85e8a2fbb4868df0e8d6335ab75f49a8949a291a5fe8c8b1f9",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2732b322f16780b5053abd9b666b33fc5f93d44e1975edc223f3e4f4f500b1b9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "6bd7d28a39ec0f5ec69d3d178985388b41de86ca1c1befc3f478a5a14bb772d9"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c25ca2d05d7f499a6ac5a5d3d8d6e32a6bd721e02efc751d8eb89061e0a73b65"
+    },
+    {
+      "path": "sdk/ontology/actions/activateGovernorPolicy.ts",
+      "sha256": "22f70bacb007bd71ceb731f6cd5559623361c69fbea58eea7442a025307df5d9"
+    },
+    {
+      "path": "sdk/ontology/actions/approveBatchRelease.ts",
+      "sha256": "be4af200821ae7c386ae56a6970568a0ea5aa05b1946856136abf893f7c6d1c4"
+    },
+    {
+      "path": "sdk/ontology/actions/fileDeviationReport.ts",
+      "sha256": "d27b86c510db72b855b6d328012b933ec9090d1ba46ed0a2cb1ee95be550cfe9"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateBatchProduction.ts",
+      "sha256": "abe4737356e099da680681ef6c382affff792e76dab8fbc3cf56fd621220a9c9"
+    },
+    {
+      "path": "sdk/ontology/actions/submitGmpComplianceCheck.ts",
+      "sha256": "2a9439f609b20e6f99a7a379666f2d190f1189edcdb0d47ca235cfc728a55e93"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6307dc883adcd91c4c35fbf5587a6fd59b7cf45e841b4fd82940e2314b04727e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "560219a73c04ae235500e9e0421289fa302cd72d16c829f68e7c59dad9ac9f0a"
+    },
+    {
+      "path": "sdk/ontology/objects/DeviationReport.ts",
+      "sha256": "07e090eea01bbabcb31e3e8b18b19b75d151bc7972aae4e659a1239124cb2075"
+    },
+    {
+      "path": "sdk/ontology/objects/GmpComplianceRecord.ts",
+      "sha256": "5a08bd6db755730974f2f6cb287643a05c38b1ad6305eb9b18a2bc3762e5768e"
+    },
+    {
+      "path": "sdk/ontology/objects/ManufacturingBatch.ts",
+      "sha256": "daa8a3881c7851ce0fd1f0c65c2f6502ada0113248e952ed20092acaa53db082"
+    },
+    {
+      "path": "sdk/ontology/objects/ManufacturingGovernorPolicy.ts",
+      "sha256": "9f367be1b6c0ca293460b32dda18c2f90ffdb48082ffb92ef25f6dc46e7cd2e7"
+    },
+    {
+      "path": "sdk/ontology/objects/PharmaAdvisorSession.ts",
+      "sha256": "cef2f3fe7f4bc795480aea95416cce43be1f56f2071352b434d4ea86d97f0eb4"
+    },
+    {
+      "path": "sdk/ontology/objects/ReleaseChecklist.ts",
+      "sha256": "968d827a594f1aefaeae82c6915bc6f703aca9f88d9837e183e8c876f04e4d93"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
