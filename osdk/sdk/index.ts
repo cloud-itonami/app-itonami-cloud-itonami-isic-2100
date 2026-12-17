@@ -1,22 +1,16 @@
-export {
-  activateGovernorPolicy,
-  approveBatchRelease,
-  fileDeviationReport,
-  initiateBatchProduction,
-  submitGmpComplianceCheck,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  DeviationReport,
-  GmpComplianceRecord,
-  ManufacturingBatch,
-  ManufacturingGovernorPolicy,
-  PharmaAdvisorSession,
-  ReleaseChecklist,
+  RepositoryAnchor,
+  Isic2100ConceptNode,
+  Isic2100CrosswalkEdge,
+  Isic2100Receipt,
+  Isic2100SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

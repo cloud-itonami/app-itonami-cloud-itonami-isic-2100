@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ManufacturingBatch } from './ManufacturingBatch.js';
+import type { Isic2100ConceptNode } from './Isic2100ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GmpComplianceRecord {
+export namespace Isic2100CrosswalkEdge {
   export type PropertyKeys =
-    | 'checkId'
-    | 'checkTimestamp'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompliant'
-    | 'jurisdiction'
-    | 'pharmacopoeiaEdition'
-    | 'specBasis'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly batch: $SingleLinkAccessor<ManufacturingBatch>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2100ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckTimestamp'
+     *   display name: 'ConceptNodeId'
      */
-    readonly checkTimestamp: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +58,15 @@ export namespace GmpComplianceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +82,33 @@ export namespace GmpComplianceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompliant'
+     *   display name: 'MappingRelation'
      */
-    readonly isCompliant: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Jurisdiction'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdiction: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PharmacopoeiaEdition'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pharmacopoeiaEdition: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecBasis'
+     *   display name: 'TargetConceptCode'
      */
-    readonly specBasis: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace GmpComplianceRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GmpComplianceRecord, GmpComplianceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2100CrosswalkEdge, Isic2100CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GmpComplianceRecord.Props = keyof GmpComplianceRecord.Props,
-  > = $Osdk.Instance<GmpComplianceRecord, OPTIONS, K>;
+    K extends keyof Isic2100CrosswalkEdge.Props = keyof Isic2100CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2100CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GmpComplianceRecord.Props = keyof GmpComplianceRecord.Props,
+    K extends keyof Isic2100CrosswalkEdge.Props = keyof Isic2100CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GmpComplianceRecord extends $ObjectTypeDefinition {
+export interface Isic2100CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GmpComplianceRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2100CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GmpComplianceRecord.ObjectSet;
-    props: GmpComplianceRecord.Props;
-    linksType: GmpComplianceRecord.Links;
-    strictProps: GmpComplianceRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'GmpComplianceRecord';
-    description: 'A Good Manufacturing Practice compliance check tied to a specific jurisdictional pharmacopoeia specification.';
-    displayName: 'GMP Compliance Record';
+    objectSet: Isic2100CrosswalkEdge.ObjectSet;
+    props: Isic2100CrosswalkEdge.Props;
+    linksType: Isic2100CrosswalkEdge.Links;
+    strictProps: Isic2100CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2100CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2100 concepts to external registries.';
+    displayName: 'ISIC-2100 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface GmpComplianceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batch: $ObjectMetadata.Link<ManufacturingBatch, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic2100ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckId'
+       *   display name: 'CanonicalTargetId'
        */
-      checkId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckTimestamp'
+       *   display name: 'ConceptNodeId'
        */
-      checkTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,15 +193,15 @@ export interface GmpComplianceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +217,33 @@ export interface GmpComplianceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompliant'
+       *   display name: 'MappingRelation'
        */
-      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Jurisdiction'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PharmacopoeiaEdition'
+       *   display name: 'RepositoryAnchorId'
        */
-      pharmacopoeiaEdition: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecBasis'
+       *   display name: 'TargetConceptCode'
        */
-      specBasis: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface GmpComplianceRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GmpComplianceRecord';
+    rid: 'ri.Isic2100CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GmpComplianceRecord = {
+export const Isic2100CrosswalkEdge = {
   type: 'object',
-  apiName: 'GmpComplianceRecord',
+  apiName: 'Isic2100CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GmpComplianceRecord',
+    rid: 'ri.Isic2100CrosswalkEdge',
   },
-} satisfies GmpComplianceRecord & { internalDoNotUseMetadata: { rid: string } } as GmpComplianceRecord;
+} satisfies Isic2100CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2100CrosswalkEdge;
