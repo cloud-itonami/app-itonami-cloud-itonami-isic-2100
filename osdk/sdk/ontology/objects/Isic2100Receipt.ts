@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ManufacturingBatch } from './ManufacturingBatch.js';
+import type { Isic2100SchemeEntry } from './Isic2100SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ReleaseChecklist {
+export namespace Isic2100Receipt {
   export type PropertyKeys =
-    | 'checklistId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'passedItems'
-    | 'reviewerName'
-    | 'reviewTimestamp'
-    | 'totalItems'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly batch: $SingleLinkAccessor<ManufacturingBatch>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2100SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChecklistId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checklistId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace ReleaseChecklist {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,33 +70,39 @@ export namespace ReleaseChecklist {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassedItems'
+     *   display name: 'ReceiptId'
      */
-    readonly passedItems: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ReviewerName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewerName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewTimestamp'
+     *   display name: 'RootCid'
      */
-    readonly reviewTimestamp: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalItems'
+     *   display name: 'SchemeEntryId'
      */
-    readonly totalItems: $PropType['integer'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace ReleaseChecklist {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ReleaseChecklist, ReleaseChecklist.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2100Receipt, Isic2100Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReleaseChecklist.Props = keyof ReleaseChecklist.Props,
-  > = $Osdk.Instance<ReleaseChecklist, OPTIONS, K>;
+    K extends keyof Isic2100Receipt.Props = keyof Isic2100Receipt.Props,
+  > = $Osdk.Instance<Isic2100Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ReleaseChecklist.Props = keyof ReleaseChecklist.Props,
+    K extends keyof Isic2100Receipt.Props = keyof Isic2100Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ReleaseChecklist extends $ObjectTypeDefinition {
+export interface Isic2100Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ReleaseChecklist';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2100Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ReleaseChecklist.ObjectSet;
-    props: ReleaseChecklist.Props;
-    linksType: ReleaseChecklist.Links;
-    strictProps: ReleaseChecklist.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ReleaseChecklist';
-    description: 'A structured checklist governing whether a manufacturing batch is approved for market release.';
-    displayName: 'Release Checklist';
+    objectSet: Isic2100Receipt.ObjectSet;
+    props: Isic2100Receipt.Props;
+    linksType: Isic2100Receipt.Links;
+    strictProps: Isic2100Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2100Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2100.';
+    displayName: 'ISIC-2100 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface ReleaseChecklist extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batch: $ObjectMetadata.Link<ManufacturingBatch, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic2100SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChecklistId'
+       *   display name: 'CanonicalTargetId'
        */
-      checklistId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface ReleaseChecklist extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,33 +205,39 @@ export interface ReleaseChecklist extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassedItems'
+       *   display name: 'ReceiptId'
        */
-      passedItems: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewerName'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewerName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewTimestamp'
+       *   display name: 'RootCid'
        */
-      reviewTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalItems'
+       *   display name: 'SchemeEntryId'
        */
-      totalItems: $PropertyDef<'integer', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface ReleaseChecklist extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ReleaseChecklist';
+    rid: 'ri.Isic2100Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ReleaseChecklist = {
+export const Isic2100Receipt = {
   type: 'object',
-  apiName: 'ReleaseChecklist',
+  apiName: 'Isic2100Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ReleaseChecklist',
+    rid: 'ri.Isic2100Receipt',
   },
-} satisfies ReleaseChecklist & { internalDoNotUseMetadata: { rid: string } } as ReleaseChecklist;
+} satisfies Isic2100Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2100Receipt;
